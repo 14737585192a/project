@@ -5,12 +5,11 @@
 body{
     font-family: 'Times New Roman', Times, serif;
 }
-
-
 .header{
     width: 100%;
     background-color: #622A1D;
     position: fixed;
+    z-index: 99;
 }
 .top-nav{
     padding: 20px 5%;
@@ -70,36 +69,51 @@ body{
 }
 
 
-.banner #chuan{
+.banner #series{
     display: flex;
     flex-wrap: wrap;
-    flex-direction: grid;
     margin: 0 3em;
-    flex-flow: ;
-    /* padding: 3em; */
-    /* border: #622A1D solid;
-    border-radius: 1em;
-    border-width: 1em; */
+    justify-content: left;
+    
 
 }
-#chuan > div{
-    margin: 3em 0 0 3em;
+#series > div{
+    margin: 0 2.5em 2.5em 0;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 1.2rem;
+    border-width: 0.5em;
+
+    border-style: solid;
+    cursor: pointer;
+
+    transition: transform .16s, box-shadow .16s, capacity 0.3s; 
 }
-#chuan div span{
+#series div a{text-decoration: none;}
+#series > div:hover{
+    border-color: #622A1D;
+    transform: translateY(-4px);
+}
+#series > div:hover img{opacity: 1;}
+#series div span{
     display: block;
     text-align: center;
     font-family: Arial, Helvetica, sans-serif;
     color:#622A1D;
     line-height: 2em;
     font-size: 2em;
+    font-weight: bold;
 }
 
-#chuan div div{
+#series div div{
+    margin: 1em;
+    margin-bottom: 0;
     border-radius: 1em;
-    width: 15em;
-    height: 15em;
+    width: 13em;
+    height: 13em;
     overflow: hidden;
 }
-.banner img{
-    width: inherit;
+#series img{
+    height: inherit;
+    opacity: 0.8;
+    transition: opacity .16s;
 }
