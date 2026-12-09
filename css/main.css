@@ -1,0 +1,160 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+body{
+    font-family: 'Times New Roman', Times, serif;
+}
+
+
+.header{
+    width: 100%;
+    background-color: #622A1D;
+    position: fixed;
+}
+.top-nav{
+    padding: 20px 5%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    /* border-radius: 10px 10px 10px 10px; */
+}
+#title{
+    font-family: Arial, Helvetica, sans-serif;
+    width: auto;
+    font-size: 2em;
+    color: white;
+    display: inline-block;
+    margin-right: 1em;
+}
+.top-nav #introduction{
+    color: white;
+    text-decoration: none;
+    margin: 0 auto;
+}
+
+
+.top-nav #right{
+    width: auto;
+    margin: 0;
+    color: white;
+    display: flex;
+    flex-grow: 1;
+    justify-content: end;
+}
+.top-nav #right *{
+    align-items: center;
+    padding: 10px 10px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: color 0.14s, background 0.14s;
+}
+.top-nav #right a:hover{
+    color: #C35C5D;
+    background: rgb(253, 242, 239);
+}
+
+
+/* .top-nav #right #nav{
+    margin: 0 2em;
+} */
+
+.top-nav #right .sep{font-size: 1em;}
+
+
+
+
+#blank{padding: 20px 5%;}
+
+
+
+.head-bar{
+    background-color: #C35C5D;
+    padding: 3em 0;
+
+    display: flex;
+    align-items: center;
+}
+.head-bar span{
+    color: white;
+    text-align: center;
+    margin: auto;
+    font-size: 1.5em;
+}
+/* .banner{margin: 4em 5%;display: flex; } */
+.banner{
+    margin: 3em 3em;
+    display: flex;
+    height: auto;
+}
+
+.left-banner{
+    width: 200px;
+    background-color: #F6BEC8;
+    margin: 0;
+    /* margin: 0 1em; */
+
+    margin-right: 50px;
+}
+.left-banner ul{
+    width: 100%;
+    list-style-type: none;
+    margin: 0;
+
+    padding: 1em;
+    overflow: auto; 
+}
+.left-banner li a {
+    display: block;
+    color: #000;
+    padding: 1em;
+    margin: 0 0 1em 0;
+    font-size: 1.5em;
+    text-decoration: none;
+    transition: color 0.14s, background 0.14s;
+
+}
+.left-banner li a:hover{
+    background-color: #622A1D;
+    color: white;
+}
+
+.right-banner{
+    margin: 0;
+    padding: 1em;
+    flex: 1;
+    justify-content: end;
+    background-color: #F6BEC8;
+    display: inline;
+}
+.right-banner div{
+    font-size: 1.3em;
+    margin: 1em;
+}
+.right-banner h1{
+    margin: 0.5em 0 0.3em 0;
+}
+.right-banner p{
+    /* margin: 1em; */
+    line-height: 2em;
+    text-indent: 2em;
+
+}
+
+
+
+
+
+
+
+.footer{
+    background-color: #EDD1D8;
+    width: 100%;
+    display: flex;
+    padding: 2em 0;
+    color: black;
+}
+.footer span{
+    margin: 0 auto;
+}

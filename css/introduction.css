@@ -1,0 +1,87 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+body{
+    font-family: 'Times New Roman', Times, serif;
+}
+
+
+.header{
+    width: 100%;
+    background-color: #622A1D;
+    position: fixed;
+}
+.top-nav{
+    padding: 20px 5%;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+#title{
+    font-family: Arial, Helvetica, sans-serif;
+    width: auto;
+    font-size: 2em;
+    color: white;
+    display: inline-block;
+    margin-right: 1em;
+}
+.top-nav #introduction{
+    color: white;
+    text-decoration: none;
+    margin: 0 auto;
+}
+
+.top-nav #right{
+    width: auto;
+    margin: 0;
+    color: white;
+    display: flex;
+    flex-grow: 1;
+    justify-content: end;
+}
+.top-nav #right *{
+    align-items: center;
+    padding: 10px 10px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: color 0.14s, background 0.14s;
+}
+.top-nav #right a:hover{
+    color: #C35C5D;
+    background: rgb(253, 242, 239);
+}
+
+.top-nav #right .sep{font-size: 1em;}
+
+#blank{padding: 20px 5%;}
+
+.banner{
+    display: flex;
+    padding: 3em;
+
+}
+.banner div{
+    display: flex;
+    flex-direction: column;
+    margin: 3em;
+    border: #622A1D solid;
+    border-radius: 1em;
+    border-width: 1em;
+    border
+}
+.banner div span{
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 2em;
+}
+
+.banner div #border{
+    border-radius: 1em;
+    margin: 0;
+
+    width: 8em;
+    height: 8em;
+    overflow: hidden;
+}
