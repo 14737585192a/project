@@ -55,19 +55,9 @@ body{
     background: rgb(253, 242, 239);
 }
 
-
-/* .top-nav #right #nav{
-    margin: 0 2em;
-} */
-
 .top-nav #right .sep{font-size: 1em;}
 
-
-
-
 #blank{padding: 20px 5%;}
-
-
 
 .head-bar{
     background-color: #C35C5D;
@@ -82,7 +72,7 @@ body{
     margin: auto;
     font-size: 1.5em;
 }
-/* .banner{margin: 4em 5%;display: flex; } */
+
 .banner{
     margin: 3em 3em;
     display: flex;
@@ -141,12 +131,6 @@ body{
     text-indent: 2em;
 
 }
-
-
-
-
-
-
 
 .footer{
     background-color: #EDD1D8;
