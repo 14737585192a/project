@@ -63,7 +63,7 @@ body{
     height: auto;
 }
 .banner h1{
-    margin: 0 2em;
+    margin: 0.3em auto;
     font-size: 3em;
     color:#622A1D;
 }
