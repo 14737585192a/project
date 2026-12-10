@@ -1,37 +1,439 @@
-*{
+* {
     padding: 0;
     margin: 0;
-}
-body{
-    background-image:url('/assets/img/ctmd.jpg');
-    background-size: cover;
-    width:auto;
-    height: auto;
-}
-.login-box{
-    width: 700px;
-    height: 100%;
-    color: #fff;
-    top: 50%;
-    left: 50%;
-    position: absolute;
-   
     box-sizing: border-box;
-    padding: 80px 30px;
 }
-.username{
-    width: 100%;
-    margin-bottom: 20px;
+
+:root {
+    --blue: #165DFF;
+    --blue-dark: #0E42D2;
+    --green: #07C160;
+    --text: #1D2129;
+    --sub: #4E5969;
+    --placeholder: #A9AEB8;
+    --line: #E5E6EB;
+    --danger: #F53F3F;
 }
-.password{
-    width: 100%;
-    margin-bottom: 20px;
+
+html, body {
+    height: 100%;
 }
-.login-button{
-    width: 100%;
+
+body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
 }
-.login-container{
+
+.page {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---------- 左侧风景图 ---------- */
+.hero {
+    flex: 0 0 36%;
+    position: relative;
+    min-height: 100vh;
+    background: #e9e9e9 url("../assets/img/ctmd.jpg") center center / cover no-repeat;
+    overflow: hidden;
+}
+
+.hero-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.52) 100%);
+}
+
+.hero-slogan {
+    position: absolute;
+    left: 48px;
+    bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #fff;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.hero-title {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 8px;
+}
+
+.hero-sub {
+    font-size: 16px;
+    letter-spacing: 5px;
+    opacity: 0.92;
+}
+
+/* ---------- 右侧登录区 ---------- */
+.main {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 48px;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.lang-btn {
+    position: absolute;
+    top: 22px;
+    right: 32px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 0;
+    color: var(--sub);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+}
+
+.lang-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.lang-btn:hover {
+    color: var(--blue);
+    background: #F2F3F5;
+}
+
+.login-panel {
+    width: 440px;
+    max-width: 100%;
+}
+
+/* ---------- 标题 ---------- */
+.title {
     text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.7;
+    margin: 14px 0 26px;
+}
+
+/* ---------- 输入框 ---------- */
+.field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 14px;
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.12);
+}
+
+.field.error {
+    border-color: var(--danger);
+}
+
+.field-icon {
+    display: flex;
+    align-items: center;
+    color: #86909C;
+    flex-shrink: 0;
+}
+
+.field-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.field input,
+.field select {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+}
+
+.field input::placeholder {
+    color: var(--placeholder);
+}
+
+.field select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+.field select:invalid {
+    color: var(--placeholder);
+}
+
+.field-arrow {
+    display: flex;
+    color: #A9AEB8;
+    flex-shrink: 0;
+}
+
+.field-arrow svg {
+    width: 16px;
+    height: 16px;
+}
+
+.toggle-pwd {
+    background: none;
+    border: 0;
+    color: #86909C;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-pwd svg {
+    width: 18px;
+    height: 18px;
+}
+
+.toggle-pwd:hover {
+    color: var(--blue);
+}
+
+.field-error {
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 6px 2px 0;
+    display: none;
+}
+
+/* 仅账号登录：账号表单输入框间距 */
+#loginForm .tab-view .field {
+    margin-bottom: 14px;
+}
+
+#loginForm .forgot-row {
+    margin-top: 2px;
+}
+
+/* 忘记密码 */
+.forgot-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: 12px 2px 0;
+}
+
+.forgot-row a {
+    font-size: 13px;
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.forgot-row a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 协议 ---------- */
+.agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 18px 2px 0;
+    cursor: pointer;
+}
+
+.agreement input {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    accent-color: var(--blue);
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.agree-text {
+    font-size: 12.5px;
+    color: #86909C;
+    line-height: 1.7;
+}
+
+.agree-text a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.agree-text a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 登录/注册主按钮 ---------- */
+.btn-login {
     width: 100%;
-    margin-top: 100px;
+    height: 50px;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: 600;
+    background: #E5E6EB;
+    color: #fff;
+    cursor: not-allowed;
+    transition: background 0.15s;
+}
+
+.btn-login:not(:disabled) {
+    background: var(--blue);
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-login:not(:disabled):hover {
+    background: var(--blue-dark);
+}
+
+.register-row {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13.5px;
+    color: var(--sub);
+}
+
+.register-row a {
+    color: var(--blue);
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.register-row a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 右下角客服 ---------- */
+.service-fab {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 18px rgba(29, 33, 41, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #86909C;
+    cursor: pointer;
+    z-index: 50;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.service-fab svg {
+    width: 22px;
+    height: 22px;
+}
+
+.service-fab:hover {
+    color: var(--blue);
+    border-color: var(--blue);
+}
+
+.service-pop {
+    position: fixed;
+    right: 28px;
+    bottom: 84px;
+    background: #1D2129;
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+    z-index: 50;
+}
+
+.service-pop.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Toast 提示 ---------- */
+.toast {
+    position: fixed;
+    top: 26px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-12px);
+    background: rgba(29, 33, 41, 0.92);
+    color: #fff;
+    font-size: 14px;
+    padding: 11px 22px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s, transform 0.22s;
+    z-index: 99;
+    max-width: 80vw;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 960px) {
+    .hero {
+        display: none;
+    }
+    .main {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main {
+        padding: 24px 16px;
+    }
+    .login-panel {
+        width: 100%;
+    }
+    .title {
+        font-size: 24px;
+    }
+    .lang-btn {
+        top: 14px;
+        right: 14px;
+    }
+    .service-fab {
+        right: 16px;
+        bottom: 16px;
+    }
 }
