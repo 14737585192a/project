@@ -1,119 +1,269 @@
-*{
-    padding: 0;
-    margin: 0;
-}
-body{
-    font-family: 'Times New Roman', Times, serif;
-}
-.header{
-    width: 100%;
-    background-color: #622A1D;
-    position: fixed;
-    z-index: 99;
-}
-.top-nav{
-    padding: 20px 5%;
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-#title{
-    font-family: Arial, Helvetica, sans-serif;
-    width: auto;
-    font-size: 2em;
-    color: white;
-    display: inline-block;
-    margin-right: 1em;
-}
-.top-nav #introduction{
-    color: white;
-    text-decoration: none;
-    margin: 0 auto;
+/* ==================================================================
+   中华美食 · 菜系介绍页（introduction.html 专用）
+   文件：css/introduction.css
+   ------------------------------------------------------------------
+   维护说明
+   1. 本页同时引入 each_dishes_recipes.css，颜色、字体、页头页脚、
+      菜品卡片（.dish-card）全部复用那边的样式，这里只写本页独有的部分；
+   2. 想改配色 / 字体 / 圆角，去 each_dishes_recipes.css 的 :root 改，
+      本页会一起变；
+   3. 新增菜系：在 introduction.html 复制一个 <section class="cuisine">，
+      改 id、序号、文案、图片和卡片即可，样式不用动。
+   ================================================================== */
+
+/* ---------------- 1. 页面头（深色，压在固定导航下面） ---------------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 64px) 0 72px;
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(190, 140, 78, .28), transparent 55%),
+    radial-gradient(90% 80% at 92% 18%, rgba(192, 73, 44, .26), transparent 60%),
+    linear-gradient(155deg, #3B1610 0%, #552016 52%, #3B1610 100%);
+  color: #F7EFE5;
 }
 
-.top-nav #right{
-    width: auto;
-    margin: 0;
-    color: white;
-    display: flex;
-    flex-grow: 1;
-    justify-content: end;
-}
-.top-nav #right *{
-    align-items: center;
-    padding: 10px 10px;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: color 0.14s, background 0.14s;
-}
-.top-nav #right a:hover{
-    color: #C35C5D;
-    background: rgb(253, 242, 239);
+.page-hero__eyebrow {
+  margin: 26px 0 14px;
+  font-size: .78rem;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
 }
 
-.top-nav #right .sep{font-size: 1em;}
-
-#blank{padding: 20px 5%;}
-
-.banner{
-    margin: 3em 3em;
-    display: flex;
-    flex-direction: column;
-    height: auto;
-}
-.banner h1{
-    margin: 0.3em auto;
-    font-size: 3em;
-    color:#622A1D;
+.page-hero__title {
+  margin: 0;
+  font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+  letter-spacing: .1em;
+  color: #FBF6EF;
 }
 
-
-.banner #series{
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0 3em;
-    justify-content: left;
-    
-
-}
-#series > div{
-    margin: 0 2.5em 2.5em 0;
-    border-color: rgba(0, 0, 0, 0);
-    border-radius: 1.2rem;
-    border-width: 0.5em;
-
-    border-style: solid;
-    cursor: pointer;
-
-    transition: transform .16s, box-shadow .16s, capacity 0.3s; 
-}
-#series div a{text-decoration: none;}
-#series > div:hover{
-    border-color: #622A1D;
-    transform: translateY(-4px);
-}
-#series > div:hover img{opacity: 1;}
-#series div span{
-    display: block;
-    text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
-    color:#622A1D;
-    line-height: 2em;
-    font-size: 2em;
-    font-weight: bold;
+.page-hero__desc {
+  max-width: 46rem;
+  margin: 22px 0 0;
+  font-size: .98rem;
+  line-height: 2;
+  color: rgba(247, 239, 229, .74);
 }
 
-#series div div{
-    margin: 1em;
-    margin-bottom: 0;
-    border-radius: 1em;
-    width: 13em;
-    height: 13em;
-    overflow: hidden;
+.page-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 46px;
+  margin: 40px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid rgba(247, 239, 229, .16);
+  list-style: none;
 }
-#series img{
-    height: inherit;
-    opacity: 0.8;
-    transition: opacity .16s;
+
+.page-hero__stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.page-hero__stats strong {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-soft);
+}
+
+.page-hero__stats span {
+  font-size: .82rem;
+  letter-spacing: .14em;
+  color: rgba(247, 239, 229, .62);
+}
+
+/* ---------------- 2. 菜系锚点导航（滚动时吸在页头下方） ---------------- */
+.cuisine-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 60;
+  background: rgba(251, 246, 239, .94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.cuisine-nav__inner {
+  display: flex;
+  gap: 8px;
+  padding: 14px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cuisine-nav__inner::-webkit-scrollbar { display: none; }
+
+.cuisine-nav a {
+  flex: 0 0 auto;
+  padding: 7px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: .86rem;
+  letter-spacing: .06em;
+  text-decoration: none;
+  color: var(--ink-soft);
+  transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+}
+
+.cuisine-nav a:hover {
+  color: var(--brand-700);
+  border-color: var(--gold-soft);
+  background: var(--cream-2);
+}
+
+/* ---------------- 3. 菜系区块 ---------------- */
+.cuisine {
+  padding: 80px 0 16px;
+  scroll-margin-top: calc(var(--header-h) + 60px);
+}
+
+.cuisine + .cuisine {
+  border-top: 1px solid var(--line);
+}
+
+.cuisine__head {
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  gap: 52px;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.cuisine__media {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-m);
+  background: var(--cream-2);
+}
+
+.cuisine__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--ease);
+}
+
+.cuisine__head:hover .cuisine__media img { transform: scale(1.03); }
+
+.cuisine__no {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: .82rem;
+  letter-spacing: .3em;
+  color: var(--gold);
+}
+
+.cuisine__name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  letter-spacing: .14em;
+  color: var(--brand-900);
+}
+
+.cuisine__name span {
+  font-family: var(--font-sans);
+  font-size: .68rem;
+  font-weight: 400;
+  letter-spacing: .3em;
+  color: var(--ink-soft);
+}
+
+.cuisine__desc {
+  margin: 18px 0 0;
+  font-size: .95rem;
+  line-height: 2;
+  color: var(--ink-soft);
+}
+
+.cuisine__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cuisine__tags li {
+  padding: 4px 13px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  background: rgba(231, 211, 180, .2);
+  font-size: .76rem;
+  letter-spacing: .06em;
+  color: var(--brand-500);
+}
+
+.cuisine__count {
+  margin: 20px 0 0;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  color: #A0907F;
+}
+
+/* ---------------- 4. 菜品网格（卡片样式复用 .dish-card） ---------------- */
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 20px;
+}
+
+.dish-grid .dish-card__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dish-grid .dish-card__name { line-height: 1.4; }
+
+.dish-grid .dish-card__tag {
+  font-size: .72rem;
+  letter-spacing: .04em;
+  color: #A0907F;
+}
+
+/* ---------------- 5. 响应式 ---------------- */
+@media (max-width: 1024px) {
+  .cuisine__head { gap: 36px; }
+}
+
+@media (max-width: 900px) {
+  .page-hero { padding: calc(var(--header-h) + 36px) 0 52px; }
+  .page-hero__stats { gap: 30px; margin-top: 30px; }
+  .cuisine-nav__inner { padding: 10px 0; }
+  .cuisine { padding-top: 56px; }
+  .cuisine__head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cuisine__media { aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 560px) {
+  .page-hero__title { font-size: 2rem; letter-spacing: .06em; }
+  .page-hero__desc { font-size: .92rem; line-height: 1.95; }
+  .page-hero__stats strong { font-size: 1.7rem; }
+  .cuisine__name { font-size: 1.55rem; }
+  .cuisine__name span { font-size: .62rem; letter-spacing: .22em; }
+  .dish-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuisine__media img,
+  .cuisine-nav a { transition: none; }
+  .cuisine__head:hover .cuisine__media img { transform: none; }
 }

@@ -1,89 +1,541 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <link rel="stylesheet" href="../css/introduction.css">
-        <meta lang="zh-CN">
-    </head>
-    <body>
-        <header class="header">
-            <div class="top-nav">
-                <span id="title">菜系介绍</span>
-                <div id="right">
-                    <a href="./main.html" id="main">返回首页</a>
-                </div>
-            </div>
-        </header>
-        <div id="blank"><span id="title">空</span></div>
-        <div class="banner">
-            <h1>川菜</h1>
-            <div id="series">
-                <div>
-                    <a href="each_dishes_recipes_html/SiChuan/HuiGuoRou.html">
-                        <div><img src="../assets/img/SiChuan/HuiGuoRou.webp" alt=""></div>
-                        <span>回锅肉</span>
-                    </a>
-                </div>
-                <div>
-                    <a href="each_dishes_recipes_html/SiChuan/ShuiZhuYu.html">
-                        <div><img src="../assets/img/SiChuan/ShuiZhuYu.webp" alt=""></div>
-                        <span>水煮鱼</span>
-                    </a>
-                </div>
-                <div>
-                    <a href="each_dishes_recipes_html/SiChuan/KouShuiJi.html">
-                        <div><img src="../assets/img/SiChuan/KouShuiJi.webp" alt=""></div>
-                        <span>口水鸡</span>
-                    </a>
-                </div>
-                <div>
-                    <a href="each_dishes_recipes_html/SiChuan/BoBoJi.html">
-                        <div><img src="../assets/img/SiChuan/BoBoJi.webp" alt=""></div>
-                        <span>钵钵鸡</span>
-                    </a>
-                </div>
-                <div>
-                    <a href="each_dishes_recipes_html/SiChuan/MaoXueWang.html">
-                        <div><img src="../assets/img/SiChuan/MaoXueWang.webp" alt=""></div>
-                        <span>毛血旺</span>
-                    </a>
-                </div>
-            </div>
-<!-- TODO -------------------------------------------------------------------------------------------->
-            <h1>粤菜</h1>
-            <div id="series">
-                <div>
-                    <a href="each_dishes_recipes_html/">
-                        <div><img src="../assets/img/" alt=""></div>
-                        <span>回锅肉</span>
-                    </a>
-                </div>
-                <div>
-                    <a href="each_dishes_recipes_html/">
-                        <div><img src="../assets/img/" alt=""></div>
-                        <span>水煮鱼</span>
-                    </a>
-                </div>
-                <div>
-                    <a href="each_dishes_recipes_html/">
-                        <div><img src="../assets/img/" alt=""></div>
-                        <span>口水鸡</span>
-                    </a>
-                </div>
-                <div>
-                    <a href="each_dishes_recipes_html/">
-                        <div><img src="../assets/img/" alt=""></div>
-                        <span>钵钵鸡</span>
-                    </a>
-                </div>
-                <div>
-                    <a href="each_dishes_recipes_html/">
-                        <div><img src="../assets/img/" alt=""></div>
-                        <span>毛血旺</span>
-                    </a>
-                </div>
-            </div>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>菜系介绍 · 六大菜系与经典菜品 | 中华美食</title>
+    <meta name="description" content="川、粤、鲁、苏、浙、湘六大菜系的风味脉络与经典菜品一览，每道菜都可进入完整菜谱页面。">
+    <link rel="stylesheet" href="../css/each_dishes_recipes.css">
+    <link rel="stylesheet" href="../css/introduction.css">
+</head>
+<body>
 
+<!-- ==================== 顶部导航 ==================== -->
+<header class="site-header" data-header>
+    <div class="container nav">
+        <a class="brand" href="./main.html">
+            <span class="brand__mark">味</span>
+            <span class="brand__name">中华美食</span>
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="展开导航" aria-expanded="false" aria-controls="siteNav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav__links" id="siteNav" data-nav>
+            <a href="./main.html">首页</a>
+            <a class="is-active" href="./introduction.html">菜系介绍</a>
+            <a href="#sichuan">川菜佳肴</a>
+            <a class="nav__cta" href="./login.html">登录 / 注册</a>
+        </nav>
+    </div>
+</header>
 
+<main>
+    <!-- ==================== 页面头 ==================== -->
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="当前位置">
+                <a href="./main.html">首页</a>
+                <span class="sep">/</span>
+                <span class="current">菜系介绍</span>
+            </nav>
+            <p class="page-hero__eyebrow">六大菜系 · 风味地图</p>
+            <h1 class="page-hero__title">一菜一格，百菜百味</h1>
+            <p class="page-hero__desc">
+                中国饮食的版图，是被山川、气候与物产一点点画出来的。北方的面食与高汤、江南的河鲜与刀工、岭南的清蒸与烧腊、西南的麻辣与酸香，各自长成了完整的体系。这里按菜系分块，把每道经典菜的口味与做法串起来。
+            </p>
+            <ul class="page-hero__stats">
+                <li><strong>6</strong><span>大菜系</span></li>
+                <li><strong>28</strong><span>道经典菜品</span></li>
+                <li><strong>8</strong><span>种核心技法</span></li>
+            </ul>
         </div>
-    </body>
+    </section>
+
+    <!-- ==================== 菜系锚点导航 ==================== -->
+    <nav class="cuisine-nav" aria-label="菜系导航">
+        <div class="container cuisine-nav__inner">
+            <a href="#sichuan">川菜</a>
+            <a href="#yue">粤菜</a>
+            <a href="#lu">鲁菜</a>
+            <a href="#su">苏菜</a>
+            <a href="#zhe">浙菜</a>
+            <a href="#xiang">湘菜</a>
+        </div>
+    </nav>
+
+    <div class="container">
+    <section class="cuisine" id="sichuan">
+        <div class="cuisine__head">
+            <figure class="cuisine__media">
+                <img src="../assets/img/SiChuan/MaoXueWang.webp" alt="川菜代表菜 毛血旺" loading="lazy">
+            </figure>
+            <div class="cuisine__text">
+                <p class="cuisine__no">01 / 06</p>
+                <h2 class="cuisine__name">川菜<span>SICHUAN</span></h2>
+                <p class="cuisine__desc">发源于巴蜀，秦汉时已具规模，明清辣椒传入后才逐渐形成“麻辣”这张名片。善用辣椒、花椒、胡椒与郫县豆瓣，讲究“一菜一格，百菜百味”：家常菜浓烈下饭，筵席菜清鲜细腻，光是辣就能分出鱼香、荔枝、糊辣等二十余种味型。</p>
+                <ul class="cuisine__tags"><li>麻辣</li><li>百菜百味</li><li>家常浓烈</li></ul>
+                <p class="cuisine__count">共 5 道经典菜品 · 点击卡片查看完整菜谱</p>
+            </div>
+        </div>
+        <div class="dish-grid">
+                <a class="dish-card" href="each_dishes_recipes_html/SiChuan/HuiGuoRou.html">
+                    <div class="dish-card__media"><img src="../assets/img/SiChuan/HuiGuoRou.webp" alt="回锅肉" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">回锅肉</span>
+                            <span class="dish-card__tag">咸鲜微辣</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/SiChuan/ShuiZhuYu.html">
+                    <div class="dish-card__media"><img src="../assets/img/SiChuan/ShuiZhuYu.webp" alt="水煮鱼" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">水煮鱼</span>
+                            <span class="dish-card__tag">麻辣鲜香</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/SiChuan/KouShuiJi.html">
+                    <div class="dish-card__media"><img src="../assets/img/SiChuan/KouShuiJi.webp" alt="口水鸡" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">口水鸡</span>
+                            <span class="dish-card__tag">麻辣微甜</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/SiChuan/BoBoJi.html">
+                    <div class="dish-card__media"><img src="../assets/img/SiChuan/BoBoJi.webp" alt="钵钵鸡" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">钵钵鸡</span>
+                            <span class="dish-card__tag">麻辣回甜</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/SiChuan/MaoXueWang.html">
+                    <div class="dish-card__media"><img src="../assets/img/SiChuan/MaoXueWang.webp" alt="毛血旺" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">毛血旺</span>
+                            <span class="dish-card__tag">麻辣烫鲜</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+        </div>
+    </section>
+
+    <section class="cuisine" id="yue">
+        <div class="cuisine__head">
+            <figure class="cuisine__media">
+                <img src="../assets/img/GuangDong/BaiQieJi.jpg" alt="粤菜代表菜 白切鸡" loading="lazy">
+            </figure>
+            <div class="cuisine__text">
+                <p class="cuisine__no">02 / 06</p>
+                <h2 class="cuisine__name">粤菜<span>CANTONESE</span></h2>
+                <p class="cuisine__desc">由广州菜、潮州菜、客家菜共同构成，地处亚热带、面朝南海，食材取用极广，讲究“不时不食”。口味清、鲜、爽、滑、嫩，重原味而轻调料，白切、清蒸、烧腊、老火汤是它的四张名片。</p>
+                <ul class="cuisine__tags"><li>清鲜</li><li>原味</li><li>烧腊</li></ul>
+                <p class="cuisine__count">共 5 道经典菜品 · 点击卡片查看完整菜谱</p>
+            </div>
+        </div>
+        <div class="dish-grid">
+                <a class="dish-card" href="each_dishes_recipes_html/GuangDong/KaoRuZhu.html">
+                    <div class="dish-card__media"><img src="../assets/img/GuangDong/KaoRuZhu.jpg" alt="烤乳猪" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">烤乳猪</span>
+                            <span class="dish-card__tag">皮脆肉嫩</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/GuangDong/QingZhengDongXinBan.html">
+                    <div class="dish-card__media"><img src="../assets/img/GuangDong/QingZhengDongXinBan.jpg" alt="清蒸东星斑" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">清蒸东星斑</span>
+                            <span class="dish-card__tag">清鲜原味</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/GuangDong/ShaoE.html">
+                    <div class="dish-card__media"><img src="../assets/img/GuangDong/ShaoE.avif" alt="烧鹅" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">烧鹅</span>
+                            <span class="dish-card__tag">皮脆汁香</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/GuangDong/BaiQieJi.html">
+                    <div class="dish-card__media"><img src="../assets/img/GuangDong/BaiQieJi.jpg" alt="白切鸡" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">白切鸡</span>
+                            <span class="dish-card__tag">原味鲜甜</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/GuangDong/HonShaoRuGe.html">
+                    <div class="dish-card__media"><img src="../assets/img/GuangDong/HonShaoRuGe.webp" alt="红烧乳鸽" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">红烧乳鸽</span>
+                            <span class="dish-card__tag">咸香入味</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+        </div>
+    </section>
+
+    <section class="cuisine" id="lu">
+        <div class="cuisine__head">
+            <figure class="cuisine__media">
+                <img src="../assets/img/ShanDong/TangCuLiYu.jpg" alt="鲁菜代表菜 糖醋鲤鱼" loading="lazy">
+            </figure>
+            <div class="cuisine__text">
+                <p class="cuisine__no">03 / 06</p>
+                <h2 class="cuisine__name">鲁菜<span>SHANDONG</span></h2>
+                <p class="cuisine__desc">发源于春秋时期的齐鲁，是北方菜的代表，也是宫廷菜的重要源头。以咸鲜为主，善用葱香与高汤，爆、扒、烧、炸样样见功底，菜品大气醇厚，讲究的是火候与刀工这些硬功夫。</p>
+                <ul class="cuisine__tags"><li>咸鲜</li><li>高汤</li><li>火候</li></ul>
+                <p class="cuisine__count">共 5 道经典菜品 · 点击卡片查看完整菜谱</p>
+            </div>
+        </div>
+        <div class="dish-grid">
+                <a class="dish-card" href="each_dishes_recipes_html/ShanDong/JiuZhuanDaChan.html">
+                    <div class="dish-card__media"><img src="../assets/img/ShanDong/JiuZhuanDaChan.jpg" alt="九转大肠" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">九转大肠</span>
+                            <span class="dish-card__tag">五味俱全</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/ShanDong/TangCuLiYu.html">
+                    <div class="dish-card__media"><img src="../assets/img/ShanDong/TangCuLiYu.jpg" alt="糖醋鲤鱼" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">糖醋鲤鱼</span>
+                            <span class="dish-card__tag">酸甜酥脆</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/ShanDong/GuoShaoZhouZi.html">
+                    <div class="dish-card__media"><img src="../assets/img/ShanDong/GuoShaoZhouZi.png" alt="锅烧肘子" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">锅烧肘子</span>
+                            <span class="dish-card__tag">皮酥肉烂</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/ShanDong/CongBaoYangRou.html">
+                    <div class="dish-card__media"><img src="../assets/img/ShanDong/CongBaoYangRou.jpg" alt="葱爆羊肉" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">葱爆羊肉</span>
+                            <span class="dish-card__tag">葱香鲜嫩</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/ShanDong/CongPaHaiShen.html">
+                    <div class="dish-card__media"><img src="../assets/img/ShanDong/CongPaHaiShen.webp" alt="葱扒海参" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">葱扒海参</span>
+                            <span class="dish-card__tag">咸鲜软糯</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+        </div>
+    </section>
+
+    <section class="cuisine" id="su">
+        <div class="cuisine__head">
+            <figure class="cuisine__media">
+                <img src="../assets/img/JiangSu/SongShuGuiYu.webp" alt="苏菜代表菜 松鼠桂鱼" loading="lazy">
+            </figure>
+            <div class="cuisine__text">
+                <p class="cuisine__no">04 / 06</p>
+                <h2 class="cuisine__name">苏菜<span>JIANGSU</span></h2>
+                <p class="cuisine__desc">以淮扬菜、苏锡菜为主体，江湖河鲜丰富，刀工精细、造型雅致。口味平和微甜，善炖、焖、煨、蒸，重汤重火候，“和、精、清、新”四个字，概括了它的性格。</p>
+                <ul class="cuisine__tags"><li>刀工</li><li>汤醇</li><li>雅致</li></ul>
+                <p class="cuisine__count">共 6 道经典菜品 · 点击卡片查看完整菜谱</p>
+            </div>
+        </div>
+        <div class="dish-grid">
+                <a class="dish-card" href="each_dishes_recipes_html/JiangSu/KaoFang.html">
+                    <div class="dish-card__media"><img src="../assets/img/JiangSu/KaoFang.webp" alt="烤方" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">烤方</span>
+                            <span class="dish-card__tag">皮酥肉嫩</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/JiangSu/HuaiYangShiZiTou.html">
+                    <div class="dish-card__media"><img src="../assets/img/JiangSu/HuaiYangShiZiTou.webp" alt="淮扬狮子头" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">淮扬狮子头</span>
+                            <span class="dish-card__tag">鲜嫩清醇</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/JiangSu/JiaoHuaJi.html">
+                    <div class="dish-card__media"><img src="../assets/img/JiangSu/JiaoHuaJi.webp" alt="叫花鸡" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">叫花鸡</span>
+                            <span class="dish-card__tag">香酥脱骨</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/JiangSu/HuoShaoMaAnQiao.html">
+                    <div class="dish-card__media"><img src="../assets/img/JiangSu/HuoShaoMaAnQiao.webp" alt="火烧马鞍桥" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">火烧马鞍桥</span>
+                            <span class="dish-card__tag">浓油赤酱</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/JiangSu/SongShuGuiYu.html">
+                    <div class="dish-card__media"><img src="../assets/img/JiangSu/SongShuGuiYu.webp" alt="松鼠桂鱼" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">松鼠桂鱼</span>
+                            <span class="dish-card__tag">酸甜酥脆</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/JiangSu/YanShuiYa.html">
+                    <div class="dish-card__media"><img src="../assets/img/JiangSu/YanShuiYa.webp" alt="盐水鸭" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">盐水鸭</span>
+                            <span class="dish-card__tag">咸鲜清香</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+        </div>
+    </section>
+
+    <section class="cuisine" id="zhe">
+        <div class="cuisine__head">
+            <figure class="cuisine__media">
+                <img src="../assets/img/ZheJiang/DongPoZhouZi.webp" alt="浙菜代表菜 东坡肘子" loading="lazy">
+            </figure>
+            <div class="cuisine__text">
+                <p class="cuisine__no">05 / 06</p>
+                <h2 class="cuisine__name">浙菜<span>ZHEJIANG</span></h2>
+                <p class="cuisine__desc">以杭帮菜为代表，江南水乡物产丰饶，菜品清鲜脆嫩、清爽不腻。善用河鲜与时令，讲究“细、特、鲜、嫩”，许多名菜都与文人典故相连，吃着像在读一首短诗。</p>
+                <ul class="cuisine__tags"><li>清鲜</li><li>时令</li><li>文人菜</li></ul>
+                <p class="cuisine__count">共 3 道经典菜品 · 点击卡片查看完整菜谱</p>
+            </div>
+        </div>
+        <div class="dish-grid">
+                <a class="dish-card" href="each_dishes_recipes_html/ZheJiang/DongPoZhouZi.html">
+                    <div class="dish-card__media"><img src="../assets/img/ZheJiang/DongPoZhouZi.webp" alt="东坡肘子" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">东坡肘子</span>
+                            <span class="dish-card__tag">酥烂醇香</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/ZheJiang/XiHuChunCaiTang.html">
+                    <div class="dish-card__media"><img src="../assets/img/ZheJiang/XiHuChunCaiTang.webp" alt="西湖莼菜汤" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">西湖莼菜汤</span>
+                            <span class="dish-card__tag">清鲜滑嫩</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/ZheJiang/XiangZaoJi.html">
+                    <div class="dish-card__media"><img src="../assets/img/ZheJiang/XiangZaoJi.webp" alt="香糟鸡" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">香糟鸡</span>
+                            <span class="dish-card__tag">糟香清鲜</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+        </div>
+    </section>
+
+    <section class="cuisine" id="xiang">
+        <div class="cuisine__head">
+            <figure class="cuisine__media">
+                <img src="../assets/img/HuNan/DuoJiaoYuTou.webp" alt="湘菜代表菜 剁椒鱼头" loading="lazy">
+            </figure>
+            <div class="cuisine__text">
+                <p class="cuisine__no">06 / 06</p>
+                <h2 class="cuisine__name">湘菜<span>HUNAN</span></h2>
+                <p class="cuisine__desc">湖南气候湿热，嗜辣以驱湿，形成“香辣”“酸辣”两条主线。腊味、剁椒、豆豉是它的三件宝，油重色浓、咸香下饭，小炒、腊制、蒸、煨是看家技法，一碗白饭永远不够。</p>
+                <ul class="cuisine__tags"><li>香辣</li><li>腊味</li><li>下饭</li></ul>
+                <p class="cuisine__count">共 4 道经典菜品 · 点击卡片查看完整菜谱</p>
+            </div>
+        </div>
+        <div class="dish-grid">
+                <a class="dish-card" href="each_dishes_recipes_html/HuNan/DongAnZiJi.html">
+                    <div class="dish-card__media"><img src="../assets/img/HuNan/DongAnZiJi.webp" alt="东安子鸡" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">东安子鸡</span>
+                            <span class="dish-card__tag">酸辣鲜香</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/HuNan/DongTingYeYa.html">
+                    <div class="dish-card__media"><img src="../assets/img/HuNan/DongTingYeYa.webp" alt="洞庭野鸭" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">洞庭野鸭</span>
+                            <span class="dish-card__tag">咸鲜微辣</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/HuNan/DuoJiaoYuTou.html">
+                    <div class="dish-card__media"><img src="../assets/img/HuNan/DuoJiaoYuTou.webp" alt="剁椒鱼头" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">剁椒鱼头</span>
+                            <span class="dish-card__tag">鲜辣开胃</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+                <a class="dish-card" href="each_dishes_recipes_html/HuNan/LaJiaoChaoRou.html">
+                    <div class="dish-card__media"><img src="../assets/img/HuNan/LaJiaoChaoRou.webp" alt="辣椒炒肉" loading="lazy"></div>
+                    <div class="dish-card__body">
+                        <span class="dish-card__text">
+                            <span class="dish-card__name">辣椒炒肉</span>
+                            <span class="dish-card__tag">香辣下饭</span>
+                        </span>
+                        <span class="dish-card__arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                        </span>
+                    </div>
+                </a>
+        </div>
+    </section>
+    </div>
+</main>
+
+<!-- ==================== 页脚 ==================== -->
+<footer class="site-footer">
+    <div class="container footer__grid">
+        <div class="footer__brand">
+            <span class="brand__mark">味</span>
+            <p>中华美食 · 课程设计作品<br>以八大菜系为线索，收录经典菜品的做法、口味与文化背景。</p>
+        </div>
+        <div class="footer__col">
+            <h3>快速导航</h3>
+            <a href="./main.html">网站首页</a>
+            <a href="./introduction.html">菜系介绍</a>
+            <a href="./login.html">登录 / 注册</a>
+        </div>
+        <div class="footer__col">
+            <h3>联系我们</h3>
+            <p>邮箱：service@zhmeishi.demo</p>
+            <p>电话：020-8888 6666</p>
+            <p>在线时间：9:00 – 21:00</p>
+        </div>
+    </div>
+    <div class="footer__bar">
+        <div class="container">
+            <span>Copyright © 2026 中华美食 All Rights Reserved.</span>
+            <span>本站内容仅用于课程学习与展示</span>
+        </div>
+    </div>
+</footer>
+
+<button class="to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"></path></svg>
+</button>
+
+<script src="../js/dish.js"></script>
+</body>
 </html>

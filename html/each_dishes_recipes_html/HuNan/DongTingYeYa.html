@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>洞庭野鸭 · 菜谱 | 中华美食</title>
+    <meta name="description" content="洞庭湖区的家常做法。鸭肉先干煸出油，再加辣椒、豆瓣和香料慢焖，肉质紧实不柴，汤汁咸鲜微辣，冬天吃最合适。">
+    <link rel="stylesheet" href="../../../css/each_dishes_recipes.css">
+</head>
+<body>
+
+<!-- ==================== 顶部导航 ==================== -->
+<header class="site-header" data-header>
+    <div class="container nav">
+        <a class="brand" href="../../main.html">
+            <span class="brand__mark">味</span>
+            <span class="brand__name">中华美食</span>
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="展开导航" aria-expanded="false" aria-controls="siteNav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav__links" id="siteNav" data-nav>
+            <a href="../../main.html">首页</a>
+            <a href="../../introduction.html">菜系介绍</a>
+            <a class="is-active" href="../../introduction.html#xiang">湘菜佳肴</a>
+            <a class="nav__cta" href="../../login.html">登录 / 注册</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- ==================== 菜品头图 ==================== -->
+    <section class="dish-hero">
+        <div class="container dish-hero__inner">
+            <div class="dish-hero__text">
+                <nav class="breadcrumb" aria-label="当前位置">
+                    <a href="../../main.html">首页</a>
+                    <span class="sep">/</span>
+                    <a href="../../introduction.html#xiang">湘菜</a>
+                    <span class="sep">/</span>
+                    <span class="current">洞庭野鸭</span>
+                </nav>
+
+                <p class="dish-hero__eyebrow">湘菜 · 湖区风味</p>
+                <h1 class="dish-hero__title">洞庭野鸭</h1>
+                <p class="dish-hero__desc">
+                    洞庭湖区的家常做法。鸭肉先干煸出油，再加辣椒、豆瓣和香料慢焖，肉质紧实不柴，汤汁咸鲜微辣，冬天吃最合适。
+                </p>
+
+                <dl class="dish-meta">
+                    <div><dt>难度</dt><dd>中等</dd></div>
+                    <div><dt>耗时</dt><dd>约 90 分钟</dd></div>
+                    <div><dt>份量</dt><dd>4 人</dd></div>
+                    <div><dt>口味</dt><dd>咸鲜微辣</dd></div>
+                </dl>
+
+                <div class="dish-actions">
+                    <button class="btn btn--ghost" type="button" data-favorite aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20.6 4.9 13.9a4.7 4.7 0 0 1 6.6-6.7l.5.5.5-.5a4.7 4.7 0 0 1 6.6 6.7Z"></path>
+                        </svg>
+                        <span data-fav-text>收藏菜谱</span>
+                    </button>
+                    <button class="btn btn--ghost" type="button" data-print>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 9V4h10v5"></path>
+                            <path d="M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="7" y="14" width="10" height="7" rx="1"></rect>
+                        </svg>
+                        打印菜谱
+                    </button>
+                </div>
+            </div>
+            <figure class="dish-hero__media"><img src="../../../assets/img/HuNan/DongTingYeYa.webp" alt="洞庭野鸭"></figure>
+        </div>
+    </section>
+
+    <!-- ==================== 食材 + 正文 ==================== -->
+    <div class="dish-main container">
+        <div class="dish-layout">
+
+            <aside class="dish-aside">
+                <div class="card">
+                    <div class="card__head">
+                        <h2 class="card__title">食材清单</h2>
+                        <span class="card__note">4 人</span>
+                    </div>
+                    <ul class="ing-list" data-ingredients>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">麻鸭</span><span class="ing-amt">半只（约 1 kg）</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">干辣椒</span><span class="ing-amt">8 个</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">郫县豆瓣</span><span class="ing-amt">1 汤匙</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">姜</span><span class="ing-amt">30 g</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">蒜</span><span class="ing-amt">30 g</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">八角</span><span class="ing-amt">2 颗</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">桂皮</span><span class="ing-amt">1 段</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">料酒</span><span class="ing-amt">2 汤匙</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">生抽</span><span class="ing-amt">2 汤匙</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">冰糖</span><span class="ing-amt">10 g</span></label></li>
+                        <li><label class="ing-item"><input type="checkbox"><span class="ing-name">青蒜</span><span class="ing-amt">2 根</span></label></li>
+                    </ul>
+                    <div class="ing-progress">
+                        <span class="ing-bar"><span class="ing-bar__fill" data-ing-fill></span></span>
+                        <span class="ing-count" data-ing-count>0 / 11</span>
+                    </div>
+                    <p class="ing-hint">点击食材可勾选，方便边备菜边核对。</p>
+                </div>
+
+                <div class="card">
+                    <div class="card__head">
+                        <h2 class="card__title">备菜要点</h2>
+                    </div>
+                    <ul class="note-list">
+                        <li>鸭肉脂肪多，先干煸逼油，后面才不会腻。</li>
+                        <li>香料宜少，抢了鸭味就不好了。</li>
+                        <li>青蒜最后放，断生即可。</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <article class="dish-article">
+
+                <!-- 制作步骤：序号由 CSS 计数器生成，增删步骤不用改编号 -->
+                <section class="section" id="steps">
+                    <div class="section__head">
+                        <h2 class="section__title">制作步骤</h2>
+                        <span class="section__desc">共 5 步</span>
+                    </div>
+                    <ol class="step-list">
+                        <li class="step">
+                            <h3 class="step__title">焯水</h3>
+                            <p class="step__text">鸭块冷水下锅，加料酒和姜片煮开 3 分钟，捞出冲净。</p>
+                        </li>
+                        <li class="step">
+                            <h3 class="step__title">干煸</h3>
+                            <p class="step__text">锅中不放油，下鸭块中火煸 8 分钟，把鸭油逼出来，盛出多余的油。</p>
+                        </li>
+                        <li class="step">
+                            <h3 class="step__title">炒香</h3>
+                            <p class="step__text">下姜蒜、干辣椒、八角、桂皮、豆瓣炒出红油，加冰糖、生抽翻匀。</p>
+                        </li>
+                        <li class="step">
+                            <h3 class="step__title">焖煮</h3>
+                            <p class="step__text">加开水没过鸭肉，小火焖 50 – 60 分钟至软烂。</p>
+                        </li>
+                        <li class="step">
+                            <h3 class="step__title">收汁</h3>
+                            <p class="step__text">大火收浓汤汁，撒青蒜段出锅。</p>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- 烹饪技巧 -->
+                <section class="section" id="tips">
+                    <div class="section__head">
+                        <h2 class="section__title">烹饪技巧</h2>
+                        <span class="section__desc">容易翻车的 4 个地方</span>
+                    </div>
+                    <div class="tip-grid">
+                        <div class="tip">
+                            <h3 class="tip__title">先煸后焖</h3>
+                            <p>逼出鸭油，肉才不腥不腻。</p>
+                        </div>
+                        <div class="tip">
+                            <h3 class="tip__title">加开水不加冷水</h3>
+                            <p>冷水会让肉突然收缩变柴。</p>
+                        </div>
+                        <div class="tip">
+                            <h3 class="tip__title">焖的时间看鸭龄</h3>
+                            <p>老鸭要 90 分钟以上。</p>
+                        </div>
+                        <div class="tip">
+                            <h3 class="tip__title">青蒜最后放</h3>
+                            <p>久煮会发黄，香味也没了。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 相关菜品 -->
+                <section class="section section--related" id="related">
+                    <div class="section__head">
+                        <h2 class="section__title">同菜系推荐</h2>
+                        <span class="section__desc">继续看看湘菜</span>
+                    </div>
+                    <div class="related-grid">
+                        <a class="dish-card" href="./DongAnZiJi.html">
+                            <div class="dish-card__media"><img src="../../../assets/img/HuNan/DongAnZiJi.webp" alt="东安子鸡" loading="lazy"></div>
+                            <div class="dish-card__body">
+                                <span class="dish-card__name">东安子鸡</span>
+                                <span class="dish-card__arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                                </span>
+                            </div>
+                        </a>
+                        <a class="dish-card" href="./DuoJiaoYuTou.html">
+                            <div class="dish-card__media"><img src="../../../assets/img/HuNan/DuoJiaoYuTou.webp" alt="剁椒鱼头" loading="lazy"></div>
+                            <div class="dish-card__body">
+                                <span class="dish-card__name">剁椒鱼头</span>
+                                <span class="dish-card__arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                                </span>
+                            </div>
+                        </a>
+                        <a class="dish-card" href="./LaJiaoChaoRou.html">
+                            <div class="dish-card__media"><img src="../../../assets/img/HuNan/LaJiaoChaoRou.webp" alt="辣椒炒肉" loading="lazy"></div>
+                            <div class="dish-card__body">
+                                <span class="dish-card__name">辣椒炒肉</span>
+                                <span class="dish-card__arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </div>
+</main>
+
+<!-- ==================== 页脚 ==================== -->
+<footer class="site-footer">
+    <div class="container footer__grid">
+        <div class="footer__brand">
+            <span class="brand__mark">味</span>
+            <p>中华美食 · 课程设计作品<br>以八大菜系为线索，收录经典菜品的做法、口味与文化背景。</p>
+        </div>
+        <div class="footer__col">
+            <h3>快速导航</h3>
+            <a href="../../main.html">网站首页</a>
+            <a href="../../introduction.html">菜系介绍</a>
+            <a href="../../login.html">登录 / 注册</a>
+        </div>
+        <div class="footer__col">
+            <h3>联系我们</h3>
+            <p>邮箱：service@zhmeishi.demo</p>
+            <p>电话：020-8888 6666</p>
+            <p>在线时间：9:00 – 21:00</p>
+        </div>
+    </div>
+    <div class="footer__bar">
+        <div class="container">
+            <span>Copyright © 2026 中华美食 All Rights Reserved.</span>
+            <span>本站内容仅用于课程学习与展示</span>
+        </div>
+    </div>
+</footer>
+
+<button class="to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"></path></svg>
+</button>
+
+<script src="../../../js/dish.js"></script>
+</body>
+</html>
